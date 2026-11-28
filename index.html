@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B1 Practice Hub – Ôn luyện tiếng Anh B1 cho học sinh THPT</title>
+  <meta name="description" content="Luyện Nghe – Nói – Đọc – Viết trình độ B1 với phản hồi từ AI dành cho học sinh THPT.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span class="logo">B1</span> Practice Hub</a>
+    <nav id="nav">
+      <button data-tab="home" class="active">Trang chủ</button>
+      <button data-tab="listening">🎧 Nghe</button>
+      <button data-tab="speaking">🎤 Nói</button>
+      <button data-tab="reading">📖 Đọc</button>
+      <button data-tab="writing">✍️ Viết</button>
+    </nav>
+    <button id="openSettings" class="ghost" title="Cài đặt AI">⚙️ AI</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="tab-home" class="tab active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">CEFR B1 • Học sinh THPT</p>
+        <h1>Ôn luyện 4 kỹ năng tiếng Anh <span>có AI chấm &amp; góp ý</span></h1>
+        <p class="lead">Luyện Nghe – Nói – Đọc – Viết theo các chủ đề quen thuộc ở trường: school life, environment, technology, health… Nhận phản hồi chi tiết bằng tiếng Việt ngay sau khi làm bài.</p>
+        <div class="cta">
+          <button class="primary" data-go="listening">Bắt đầu luyện nghe</button>
+          <button class="ghost" data-go="writing">Thử chấm bài viết</button>
+        </div>
+      </div>
+      <div class="stats card">
+        <h3>Tiến độ của bạn</h3>
+        <div id="stats"></div>
+        <button class="link" id="resetStats">Xóa tiến độ</button>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <article class="card skill" data-go="listening"><div class="ico">🎧</div><h3>Listening</h3><p>Nghe hội thoại, bài nói ngắn do trình duyệt đọc; trả lời câu hỏi trắc nghiệm.</p></article>
+      <article class="card skill" data-go="speaking"><div class="ico">🎤</div><h3>Speaking</h3><p>Nói theo đề, hệ thống nhận diện giọng nói rồi AI nhận xét nội dung, từ vựng, ngữ pháp.</p></article>
+      <article class="card skill" data-go="reading"><div class="ico">📖</div><h3>Reading</h3><p>Bài đọc B1 kèm câu hỏi: đúng/sai, chọn đáp án, từ vựng trong ngữ cảnh.</p></article>
+      <article class="card skill" data-go="writing"><div class="ico">✍️</div><h3>Writing</h3><p>Viết email, đoạn văn, ý kiến; nhận điểm theo tiêu chí và bản sửa lỗi.</p></article>
+    </div>
+
+    <div class="card note">
+      <h3>💡 Về phần AI feedback</h3>
+      <p>Mặc định, trang dùng <b>bộ kiểm tra cục bộ</b> (không cần tài khoản): đếm từ, từ nối, lỗi thường gặp của học sinh Việt Nam. Để có nhận xét sâu bằng AI, bấm <b>⚙️ AI</b> và nhập API key của bạn. Key chỉ lưu trong trình duyệt của người dùng.</p>
+    </div>
+  </section>
+
+  <!-- LISTENING -->
+  <section id="tab-listening" class="tab">
+    <h2>🎧 Listening <small>B1</small></h2>
+    <div class="toolbar">
+      <label>Bài nghe <select id="lisSelect"></select></label>
+      <label>Tốc độ <select id="lisRate">
+        <option value="0.7">Chậm (0.7x)</option>
+        <option value="0.85" selected>Vừa (0.85x)</option>
+        <option value="1">Bình thường (1x)</option>
+      </select></label>
+    </div>
+    <div class="card">
+      <h3 id="lisTitle"></h3>
+      <div class="row">
+        <button class="primary" id="lisPlay">▶ Nghe</button>
+        <button class="ghost" id="lisStop">■ Dừng</button>
+        <span class="muted" id="lisInfo"></span>
+      </div>
+      <div id="lisQuiz"></div>
+      <details id="lisScriptBox" hidden><summary>Xem transcript</summary><p id="lisScript"></p></details>
+    </div>
+    <p class="muted small">Âm thanh được đọc bằng giọng tổng hợp của trình duyệt (khuyên dùng Chrome / Edge / Safari).</p>
+  </section>
+
+  <!-- SPEAKING -->
+  <section id="tab-speaking" class="tab">
+    <h2>🎤 Speaking <small>B1</small></h2>
+    <div class="toolbar">
+      <label>Đề nói <select id="spkSelect"></select></label>
+    </div>
+    <div class="card">
+      <h3 id="spkTitle"></h3>
+      <p id="spkPrompt" class="prompt"></p>
+      <ul id="spkHints" class="hints"></ul>
+      <div class="row">
+        <button class="primary" id="spkRec">🎙️ Bắt đầu nói</button>
+        <button class="ghost" id="spkSample">🔊 Nghe câu trả lời mẫu</button>
+        <span class="muted" id="spkStatus"></span>
+      </div>
+      <label class="block">Nội dung bạn nói (có thể chỉnh sửa hoặc tự gõ nếu trình duyệt không hỗ trợ micro)
+        <textarea id="spkText" rows="6" placeholder="Transcript sẽ hiện ở đây..."></textarea>
+      </label>
+      <div class="row"><button class="primary" id="spkFeedback">Nhận phản hồi</button><span id="spkWords" class="muted"></span></div>
+      <div id="spkOut" class="feedback" hidden></div>
+    </div>
+  </section>
+
+  <!-- READING -->
+  <section id="tab-reading" class="tab">
+    <h2>📖 Reading <small>B1</small></h2>
+    <div class="toolbar">
+      <label>Bài đọc <select id="readSelect"></select></label>
+    </div>
+    <div class="split">
+      <div class="card passage"><h3 id="readTitle"></h3><div id="readText"></div></div>
+      <div class="card"><div id="readQuiz"></div></div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="tab-writing" class="tab">
+    <h2>✍️ Writing <small>B1</small></h2>
+    <div class="toolbar">
+      <label>Đề viết <select id="wrSelect"></select></label>
+    </div>
+    <div class="card">
+      <h3 id="wrTitle"></h3>
+      <p id="wrPrompt" class="prompt"></p>
+      <p class="muted" id="wrReq"></p>
+      <textarea id="wrText" rows="12" placeholder="Write your answer here..."></textarea>
+      <div class="row"><button class="primary" id="wrFeedback">Nhận phản hồi</button><button class="ghost" id="wrClear">Xóa</button><span id="wrCount" class="muted">0 từ</span></div>
+      <div id="wrOut" class="feedback" hidden></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>B1 Practice Hub • Dự án mã nguồn mở cho giáo viên và học sinh • Nội dung bài tập có thể chỉnh trong <code>app.js</code></p>
+</footer>
+
+<!-- SETTINGS -->
+<dialog id="settings">
+  <form method="dialog" class="dlg">
+    <h3>⚙️ Cài đặt phản hồi AI</h3>
+    <label class="block">Chế độ
+      <select id="aiMode">
+        <option value="local">Cục bộ (miễn phí, không cần key)</option>
+        <option value="anthropic">Claude API (Anthropic)</option>
+        <option value="proxy">Proxy / Server của trường (URL riêng)</option>
+      </select>
+    </label>
+    <label class="block" id="rowKey">API key
+      <input type="password" id="aiKey" placeholder="sk-ant-...">
+    </label>
+    <label class="block" id="rowModel">Model
+      <input type="text" id="aiModel" value="claude-sonnet-5-5">
+    </label>
+    <label class="block" id="rowProxy">Proxy URL
+      <input type="url" id="aiProxy" placeholder="https://your-worker.workers.dev/feedback">
+    </label>
+    <p class="muted small">⚠️ Key được lưu trong localStorage của trình duyệt. Không nhúng key vào mã nguồn công khai. Với lớp học đông, nên dùng proxy (ví dụ Cloudflare Worker) để giấu key – xem README.</p>
+    <div class="row end"><button value="cancel" class="ghost">Đóng</button><button value="ok" class="primary" id="saveSettings">Lưu</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
